@@ -38,6 +38,8 @@ def test_extraction(text, expected):
         "the 14-day RSI and ma_30 and rsi_14",
         "see page 3 of Document 2 [1]",
         "Documents 1, 2 and 4",
+        "pleasing sound\u30103\u3011\u30101\u2020Document 1\u3011",
+        "see lines 39\u201161 and (ll. 109-120)",
         "on 2025\u201103\u201128",
         "on 28\u202fMarch\u00a02025",
         "the 14\u2011day RSI",

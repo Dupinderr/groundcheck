@@ -38,6 +38,8 @@ _NOISE = [
         re.IGNORECASE,
     ),
     re.compile(r"\[\d+\]"),
+    re.compile(r"\u3010[^\u3011]*\u3011"),  # gpt-oss citation markers
+    re.compile(r"\b(?:lines?|ll\.)\s*\d+(?:\s*(?:,|and|-)\s*\d+)*\b", re.IGNORECASE),
     re.compile(r"(?m)^\s*\d{1,2}[.)](?=\s)"),
 ]
 
