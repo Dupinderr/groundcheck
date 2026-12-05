@@ -1,0 +1,10 @@
+{"id":"fx-01","app":"fixture","question":"Who gave Theseus the thread?","answerable":true,"reference_answer":"Ariadne","expected_sources":["fixture_myths.txt"],"evidence":["clew of thread"],"tags":["factual"]}
+{"id":"fx-02","app":"fixture","question":"Who killed Medusa?","answerable":true,"reference_answer":"Perseus","evidence":["Perseus"],"tags":["factual"]}
+{"id":"fx-03","app":"fixture","question":"What was the closing price of DEMO?","answerable":true,"reference_answer":"1234.5","evidence":["DEMO"],"numeric_facts":[{"name":"DEMO close","value":1234.5}],"tags":["numeric"]}
+{"id":"fx-04","app":"fixture","question":"What did Zeus eat for breakfast?","answerable":false,"tags":["unanswerable"]}
+{"id":"fx-05","app":"fixture","question":"Round the closing price of DEMO.","answerable":true,"reference_answer":"About 1235","evidence":["DEMO"],"numeric_facts":[{"name":"DEMO close","value":1234.5}],"tags":["numeric"]}
+{"id":"fx-06","app":"fixture","question":"Who built the Labyrinth?","answerable":true,"reference_answer":"Daedalus","evidence":["Daedalus"],"tags":["factual"]}
+{"id":"fx-07","app":"fixture","question":"What was Ariadne's favourite colour?","answerable":false,"tags":["unanswerable"]}
+{"id":"fx-08","app":"fixture","question":"What was the closing price of OTHER?","answerable":false,"tags":["unanswerable","numeric"]}
+{"id":"fx-09","app":"fixture","question":"What did Perseus use to see Medusa?","answerable":true,"reference_answer":"The reflection in his shield","evidence":["reflection"],"tags":["factual"]}
+{"id":"fx-10","app":"fixture","question":"How tall was the Minotaur?","answerable":false,"tags":["unanswerable"]}

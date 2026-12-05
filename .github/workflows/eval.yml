@@ -1,0 +1,35 @@
+name: Eval (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: >
+          groundcheck run --dataset datasets/fixture.jsonl
+          --adapter adapters.fake_adapter:run
+          --out reports/ci_baseline --limit 10 --max-rps 0.5
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - run: >
+          groundcheck run --dataset datasets/fixture.jsonl
+          --replay reports/ci_baseline --guardrail
+          --out reports/ci_guarded --limit 10 --max-rps 0.5
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - run: groundcheck compare reports/ci_baseline reports/ci_guarded
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: groundcheck-report
+          path: reports/ci_*
