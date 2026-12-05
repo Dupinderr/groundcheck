@@ -62,6 +62,9 @@ comes from the database only.
 
 **`scripts/check_evidence.py`** — proves each evidence string really occurs in the books.
 
+**`scripts/label_claims.py`** — asks you for each verdict and saves as you go. The labels
+must be human, or the agreement figure means nothing.
+
 **`datasets/fixture.jsonl`** — ten items matching the pretend app.
 
 **`.github/workflows/`** — `ci.yml` needs no secrets; `eval.yml` runs only when you start it.

@@ -197,8 +197,11 @@ committed under `reports/`. It will hold the before/after tables for both apps, 
 hallucinations quoted from `compare.md`, and the judge–human agreement from
 `reports/calibration.json`.
 
-To measure agreement, fill every `label` in `datasets/judge_labels.draft.jsonl` with
-`supported` or `unsupported`, save it as `datasets/judge_labels.jsonl`, then:
+To measure agreement, label the claims yourself, then run the calibration:
+
+```bash
+python scripts/label_claims.py datasets/judge_labels.draft.jsonl datasets/judge_labels.jsonl
+```
 
 ```bash
 groundcheck calibrate datasets/judge_labels.jsonl
