@@ -134,6 +134,7 @@ class RunSummary(BaseModel):
     n_answerable: int
     n_unanswerable: int
     app_errors: int
+    empty_answers: int
     judge_errors: int
     hit_at_5: float | None
     evidence_hit_at_5: float | None

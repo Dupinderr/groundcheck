@@ -18,6 +18,15 @@ _TYPOGRAPHY = str.maketrans(
     {c: "-" for c in "\u2010\u2011\u2012\u2013\u2212"} | {c: " " for c in "\u00a0\u2009\u202f"}
 )
 
+# "2.5 \u00d7 10\u2077" or "2.5 x 10^7" is one number, not two.
+_SCIENTIFIC = re.compile(
+    r"(\d+(?:\.\d+)?)\s*(?:\u00d7|\\times|x)\s*10"
+    r"(?:\s*(?:\^|\*\*)\s*\{?([-+]?\d+)\}?|([\u207b\u2070\u00b9\u00b2\u00b3\u2074-\u2079]+))"
+)
+_SUPERSCRIPT = str.maketrans(
+    "\u207b\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079", "-0123456789"
+)
+
 # Digits that are labels rather than claims; removed before extraction.
 _NOISE = [
     re.compile(r"\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?"),
@@ -57,6 +66,7 @@ class Number:
 
 def extract_numbers(text: str, skip_years: bool = True) -> list[Number]:
     text = text.translate(_TYPOGRAPHY)
+    text = _SCIENTIFIC.sub(lambda m: f"{m[1]}e{m[2] or m[3].translate(_SUPERSCRIPT)}", text)
     for pattern in _NOISE:
         text = pattern.sub(" ", text)
     numbers = []

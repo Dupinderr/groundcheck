@@ -32,7 +32,8 @@ def answer(question):
     meta = {"sql": result["sql"], "model": data_agent.MODEL}
     if not result["ok"]:
         return {
-            "answer": f"I couldn't answer this: the generated SQL failed ({result['error']}).",
+            # The raw error stays in meta: its text and links are not claims by the app.
+            "answer": "I couldn't answer this: the generated SQL failed.",
             "contexts": [],
             "meta": {**meta, "sql_error": result["error"]},
         }

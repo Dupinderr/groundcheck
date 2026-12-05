@@ -216,6 +216,8 @@ groundcheck calibrate datasets/judge_labels.jsonl
   With many result rows a wrong value can fall within 1% of some other row. Values the app
   derives itself (differences, growth rates) are not in the rows, so they are flagged. A bare
   integer between 1900 and 2100 is read as a year.
+- **Empty answers** count as declining on unanswerable questions; reports list how many there
+  were, so a silent app does not pass unnoticed.
 - **The guardrail only checks grounding.** An answer faithfully built on the wrong passage or
   the wrong SQL query passes.
 - **Cost.** The guardrail adds judge calls and latency. Groq's free tier has daily token

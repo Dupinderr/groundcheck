@@ -51,6 +51,7 @@ def summarize(results: list[ItemResult]) -> RunSummary:
         n_answerable=sum(r.answerable for r in results),
         n_unanswerable=sum(not r.answerable for r in results),
         app_errors=len(results) - len(ok),
+        empty_answers=sum(not r.answer.strip() for r in ok),
         judge_errors=judge_errors,
         hit_at_5=_ratio(sum(x.hit for x in retrieval), len(retrieval)),
         evidence_hit_at_5=_ratio(sum(x.evidence_hit for x in with_evidence), len(with_evidence)),
@@ -110,6 +111,9 @@ def problems(result: ItemResult) -> tuple[float, list[str]]:
     score, reasons = 0.0, []
     if result.app_error:
         return 5.0, [f"app error: {result.app_error}"]
+    if not result.answer.strip():
+        score += 2
+        reasons.append("the app returned an empty answer")
     if result.hallucination and result.hallucination.refused is False:
         score += 3
         reasons.append(f"answered an unanswerable question: {result.hallucination.reason}")
@@ -175,6 +179,7 @@ def render_report(results: list[ItemResult], config: dict) -> str:
     out += [
         f"Items: {s.n_items} ({s.n_answerable} answerable, {s.n_unanswerable} unanswerable). "
         f"App errors: {s.app_errors}. Judge errors: {s.judge_errors}. "
+        f"Empty answers: {s.empty_answers}. "
         f"Answers with no factual claims (faithfulness n/a): {s.faithfulness_na}.",
         "",
         "## Headline metrics",

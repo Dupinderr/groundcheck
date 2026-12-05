@@ -60,6 +60,12 @@ def test_app_errors_are_recorded(tmp_path):
     assert summary.app_errors == 2 and summary.hit_at_5 is None
 
 
+def test_empty_answers_are_surfaced(tmp_path):
+    run_dataset(ITEMS, lambda item: AppResponse(answer="  "), tmp_path, CONFIG)
+    assert write_report(tmp_path).empty_answers == 2
+    assert "empty answer" in (tmp_path / "report.md").read_text()
+
+
 def test_interrupted_run_can_resume(tmp_path, responses):
     class OutOfQuota(FakeJudge):
         def complete_json(self, prompt, schema, check=None):
