@@ -91,6 +91,9 @@ def run(
     resume: Annotated[bool, typer.Option(help="Keep finished items from an earlier run.")] = False,
     judge_model: JudgeModel = DEFAULT_MODEL,
     max_rps: MaxRps = None,
+    app_delay: Annotated[
+        float, typer.Option(min=0, help="Seconds to wait between questions to the app.")
+    ] = 0.0,
 ):
     """Run a dataset through an app and score it."""
     if (adapter is None) == (replay is None):
@@ -130,7 +133,7 @@ def run(
         console.print(f"  {result.id}: {status}", markup=False)
 
     try:
-        run_dataset(items, get_response, out, config, the_judge, guard, resume, progress)
+        run_dataset(items, get_response, out, config, the_judge, guard, resume, progress, app_delay)
     except JudgeUnavailable as e:
         write_report(out)
         _fail(f"stopped: {e}\nFinished items are saved. Re-run the same command with --resume.")

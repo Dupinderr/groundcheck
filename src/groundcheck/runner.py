@@ -13,7 +13,7 @@ from groundcheck.metrics.faithfulness import evaluate_faithfulness
 from groundcheck.metrics.hallucination import evaluate_refusal
 from groundcheck.metrics.numeric import evaluate_numeric
 from groundcheck.metrics.retrieval import evaluate_retrieval
-from groundcheck.models import AppResponse, BlockCheck, GoldenItem, ItemResult
+from groundcheck.models import AppResponse, BlockCheck, GoldenItem, ItemResult, redact
 
 
 def load_results(run_dir: Path) -> list[ItemResult]:
@@ -68,7 +68,7 @@ def evaluate_item(
         if response.latency_ms is None:
             response.latency_ms = (time.perf_counter() - started) * 1000
     except Exception as e:  # the app under test may fail in any way
-        result.app_error = f"{type(e).__name__}: {e}"
+        result.app_error = redact(f"{type(e).__name__}: {e}")
         return result
 
     tokens_before = judge.tokens_used if judge else 0
@@ -114,6 +114,7 @@ def run_dataset(
     guardrail: dict | None = None,
     resume: bool = False,
     on_result: Callable[[ItemResult], None] | None = None,
+    app_delay: float = 0.0,
 ) -> list[ItemResult]:
     """Results are written after every item, so an interrupted run can be resumed."""
     out_dir = Path(out_dir)
@@ -129,9 +130,9 @@ def run_dataset(
     results = [done[i.id] for i in items if i.id in done]
     results_path.write_text("".join(r.model_dump_json() + "\n" for r in results), encoding="utf-8")
     try:
-        for item in items:
-            if item.id in done:
-                continue
+        for number, item in enumerate(i for i in items if i.id not in done):
+            if number and app_delay:
+                time.sleep(app_delay)
             result = evaluate_item(item, get_response, judge, guardrail)
             results.append(result)
             with results_path.open("a", encoding="utf-8") as f:

@@ -79,8 +79,8 @@ groundcheck compare reports/demo_baseline reports/demo_guarded
 | `compare BEFORE AFTER` | Before/after table, blocked answers, false blocks |
 | `calibrate LABELS` | Judge-versus-human agreement on hand-labelled claims |
 
-Other `run` options: `--limit`, `--judge-model`, `--max-rps`, `--no-judge`,
-`--no-number-check`. Every run folder holds `config.json` (dataset hash, models, threshold,
+Other `run` options: `--limit`, `--judge-model`, `--max-rps`, `--app-delay` (pause between
+questions, for per-minute token limits), `--no-judge`, `--no-number-check`. Every run folder holds `config.json` (dataset hash, models, threshold,
 git commit, timestamp), so each number can be traced to its inputs.
 
 ## Write your own adapter

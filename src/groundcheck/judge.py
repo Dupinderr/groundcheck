@@ -10,7 +10,7 @@ from typing import Literal, TypeVar
 
 from pydantic import BaseModel, ValidationError
 
-from groundcheck.models import ClaimVerdict, Context
+from groundcheck.models import ClaimVerdict, Context, redact
 
 DEFAULT_MODEL = "qwen/qwen3.8-27b"
 CACHE_DIR = Path(".cache/judge")
@@ -227,7 +227,7 @@ class GroqJudge:
                 raise JudgeUnavailable(str(e)) from e
             except groq.APIStatusError as e:
                 # e.g. 400 "failed to generate JSON" or 413 prompt too large: this item only.
-                raise JudgeError(f"Groq rejected the request: {e}") from e
+                raise JudgeError(redact(f"Groq rejected the request: {e}")) from e
             else:
                 if response.usage:
                     self.tokens_used += response.usage.total_tokens

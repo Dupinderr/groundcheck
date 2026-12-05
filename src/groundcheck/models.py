@@ -1,10 +1,16 @@
 """Every data shape that crosses a module boundary."""
 
+import re
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 SAFE_MESSAGE = "I couldn't find enough support in the sources to answer this reliably."
+
+
+def redact(text: str) -> str:
+    """Provider errors quote account identifiers, and run folders get committed."""
+    return re.sub(r"\borg_[A-Za-z0-9]+", "org_[redacted]", text)
 
 
 class NumericFact(BaseModel):

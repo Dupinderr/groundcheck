@@ -66,6 +66,15 @@ def test_empty_answers_are_surfaced(tmp_path):
     assert "empty answer" in (tmp_path / "report.md").read_text()
 
 
+def test_account_ids_are_redacted(tmp_path):
+    def explode(item):
+        raise RuntimeError("limit hit in organization `org_01abcXYZ`")
+
+    results = run_dataset(ITEMS, explode, tmp_path, CONFIG)
+    assert "org_01abcXYZ" not in results[0].app_error
+    assert "org_[redacted]" in results[0].app_error
+
+
 def test_interrupted_run_can_resume(tmp_path, responses):
     class OutOfQuota(FakeJudge):
         def complete_json(self, prompt, schema, check=None):
