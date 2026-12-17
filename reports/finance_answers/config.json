@@ -1,0 +1,14 @@
+{
+  "dataset": "finance.jsonl",
+  "dataset_hash": "4ed39c27539a82e2939b50aedaceb9eae46bbea696fe859567f75787c7c3ab7d",
+  "draft_dataset": false,
+  "adapter": "adapters.finance_adapter:run",
+  "replayed_from": null,
+  "judge_model": null,
+  "guardrail": null,
+  "limit": null,
+  "complete": true,
+  "git_commit": "e6ddd79cd98445680313ee36fd991b8c8d1c1744",
+  "git_dirty": false,
+  "timestamp": "2026-12-17T08:15:38+00:00"
+}
