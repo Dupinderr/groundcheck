@@ -1,0 +1,17 @@
+{
+  "dataset": "mythology.jsonl",
+  "dataset_hash": "83ef0e070caa8da45208a61bc03b7715434c2b8c09e2ac59bea17fa2ad1e1359",
+  "draft_dataset": false,
+  "adapter": null,
+  "replayed_from": "mythology_baseline",
+  "judge_model": "qwen/qwen3.8-27b",
+  "guardrail": {
+    "threshold": 0.8,
+    "check_numbers": true
+  },
+  "limit": null,
+  "complete": true,
+  "git_commit": "20afdfe8c4f2f4f3f9198765bd0039ab17046163",
+  "git_dirty": false,
+  "timestamp": "2026-12-17T08:08:39+00:00"
+}
