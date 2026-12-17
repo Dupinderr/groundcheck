@@ -1,0 +1,130 @@
+{
+  "judge_model": "qwen/qwen3.8-27b",
+  "n": 15,
+  "agreed": 14,
+  "agreement_pct": 93.3,
+  "judge_too_lenient": 0,
+  "judge_too_strict": 1,
+  "details": [
+    {
+      "id": "claim-01",
+      "claim": "Odysseus told the Cyclops that his name was Noman.",
+      "human": "supported",
+      "judge": "supported",
+      "agree": true,
+      "reason": "The context explicitly states that the speaker (Odysseus) told the Cyclops, 'my name is Noman'."
+    },
+    {
+      "id": "claim-02",
+      "claim": "The Cyclops promised to let Odysseus sail home safely.",
+      "human": "unsupported",
+      "judge": "unsupported",
+      "agree": true,
+      "reason": "The context states the Cyclops promised to eat Odysseus's comrades first and keep Odysseus for the last, which contradicts the claim that he promised to let him sail home safely."
+    },
+    {
+      "id": "claim-03",
+      "claim": "Argus had a hundred eyes.",
+      "human": "supported",
+      "judge": "supported",
+      "agree": true,
+      "reason": "The context explicitly states: 'Now Argus had a hundred eyes in his head'."
+    },
+    {
+      "id": "claim-04",
+      "claim": "Argus never slept with more than two of his eyes closed at a time.",
+      "human": "supported",
+      "judge": "supported",
+      "agree": true,
+      "reason": "The context states that Argus 'never went to sleep with more than two at a time', which directly supports the claim that he never slept with more than two eyes closed."
+    },
+    {
+      "id": "claim-05",
+      "claim": "Argus was a son of Zeus.",
+      "human": "unsupported",
+      "judge": "unsupported",
+      "agree": true,
+      "reason": "The context describes Argus's role as a watcher and his physical attributes (hundred eyes) but does not mention his parentage or that he was a son of Zeus."
+    },
+    {
+      "id": "claim-06",
+      "claim": "Chaos came into being before Earth.",
+      "human": "supported",
+      "judge": "supported",
+      "agree": true,
+      "reason": "The context explicitly states 'Verily at the first Chaos came to be, but next wide-bosomed Earth', indicating Chaos preceded Earth."
+    },
+    {
+      "id": "claim-07",
+      "claim": "Zeus created Chaos.",
+      "human": "unsupported",
+      "judge": "unsupported",
+      "agree": true,
+      "reason": "The context states that Chaos came to be first, but does not mention Zeus or that Zeus created Chaos."
+    },
+    {
+      "id": "claim-08",
+      "claim": "Eurydice died after being bitten in the foot by a snake.",
+      "human": "supported",
+      "judge": "supported",
+      "agree": true,
+      "reason": "The context explicitly states that she 'trod upon a snake in the grass, was bitten in the foot and died.'"
+    },
+    {
+      "id": "claim-09",
+      "claim": "Antaeus stayed invincible as long as he touched the Earth.",
+      "human": "supported",
+      "judge": "supported",
+      "agree": true,
+      "reason": "The context states that Antaeus's strength was invincible so long as he remained in contact with his mother Earth."
+    },
+    {
+      "id": "claim-10",
+      "claim": "Hercules defeated Antaeus by burning him.",
+      "human": "unsupported",
+      "judge": "unsupported",
+      "agree": true,
+      "reason": "The context states that Hercules' victory was due to Antaeus losing strength when separated from the Earth, but it does not mention burning as the method of defeat."
+    },
+    {
+      "id": "claim-11",
+      "claim": "Penelope said she had to finish a pall for Laertes.",
+      "human": "supported",
+      "judge": "supported",
+      "agree": true,
+      "reason": "The context explicitly states that Penelope said she would not marry until she had completed a pall for the hero Laertes."
+    },
+    {
+      "id": "claim-12",
+      "claim": "Pegasus sprang forth when Perseus cut off Medusa's head.",
+      "human": "supported",
+      "judge": "supported",
+      "agree": true,
+      "reason": "The context states that 'when Perseus cut off her head, there sprang forth... the horse Pegasus', and the preceding sentence identifies 'her' as the 'Dark-haired One' (Medusa) in the context of the myth."
+    },
+    {
+      "id": "claim-13",
+      "claim": "Hope escaped from the jar and flew to Olympus.",
+      "human": "supported",
+      "judge": "unsupported",
+      "agree": false,
+      "reason": "The context states that Hope 'did not fly out at the door' and remained in the jar, which contradicts the claim that she escaped."
+    },
+    {
+      "id": "claim-14",
+      "claim": "Proserpina must spend six months of every year in King Pluto's palace.",
+      "human": "supported",
+      "judge": "supported",
+      "agree": true,
+      "reason": "The context states that for each of the six pomegranate seeds, Proserpina must spend one month of every year in King Pluto's palace, totaling six months."
+    },
+    {
+      "id": "claim-15",
+      "claim": "TCS closed at about 3,420 rupees on 2025-03-28.",
+      "human": "supported",
+      "judge": "supported",
+      "agree": true,
+      "reason": "The context shows the closing price for TCS.NS on 2025-03-28 is 3420.2998046875, which is approximately 3,420."
+    }
+  ]
+}
