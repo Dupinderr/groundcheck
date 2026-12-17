@@ -192,10 +192,54 @@ python scripts/fill_numeric_facts.py datasets/finance.draft.jsonl
 
 ## Results
 
-**Not yet measured.** This section stays empty until runs on human-verified datasets are
-committed under `reports/`. It will hold the before/after tables for both apps, 2–3 blocked
-hallucinations quoted from `compare.md`, and the judge–human agreement from
-`reports/calibration.json`.
+All numbers below come from runs committed under `reports/` on the human-verified datasets
+(17 Dec 2026). Judge: `qwen/qwen3.8-27b`.
+
+### Judge–human agreement
+
+The judge agreed with my hand labels on **14 of 15 claims (93.3%)**: 0 too lenient, 1 too
+strict (`reports/calibration.json`).
+
+### Mythology app (`openai/gpt-oss-20b`)
+
+| Metric | Baseline | n |
+|---|---|---|
+| Retrieval hit@5 | 100.0% | 18 |
+| Evidence-only hit@5 | 72.2% | 18 |
+| Faithfulness (mean) | 76.5% | 18 |
+| Fully faithful answers | 27.8% | 18 |
+| Hallucination rate (unanswerable) | 0.0% | 7 |
+
+The app declined all 7 unanswerable questions. Its weakness is the opposite one: it states the
+right fact, then adds background the retrieved passages do not contain ("Hera appointed
+*Argus Panoptes*", "Pegasus was later tamed by Minerva").
+
+### Guardrail threshold
+
+Baseline answers replayed through the guardrail, so only the threshold changes. Correctness is
+judged only for blocked answers (against the reference), so "wrong answers caught" cannot be
+compared with a total of wrong answers.
+
+| Threshold | Blocked | Wrong answers caught | Correct answers blocked | Report |
+|---|---|---|---|---|
+| 0.8 (default) | 9 | 2 | 7 | `reports/mythology_guarded` |
+| 0.6 | 3 | 1 | 2 | `reports/mythology_guarded_t06` |
+| 0.4 | 1 | 1 | 0 | `reports/mythology_guarded_t04` |
+
+At the default 0.8 the guardrail does more harm than good on this app: most blocked answers
+were correct but padded with unsupported detail. At 0.4 it blocked only one answer, a real
+error. Asked what follows from the six pomegranate seeds, the app said Proserpina must stay
+with Pluto "for the rest of the year"; the book says one month for each seed.
+
+0.4 was chosen by looking at these same 18 answers, so this table alone does not show it
+generalises. It is fixed in advance and applied unchanged to the finance app below.
+
+### Finance app (`openai/gpt-oss-120b`)
+
+**Pending.** App answers are collected in `reports/finance_answers`; judging them waits for
+Groq's daily request limit to reset.
+
+### Reproducing the calibration
 
 To measure agreement, label the claims yourself, then run the calibration:
 
@@ -221,6 +265,8 @@ groundcheck calibrate datasets/judge_labels.jsonl
   integer between 1900 and 2100 is read as a year.
 - **Empty answers** count as declining on unanswerable questions; reports list how many there
   were, so a silent app does not pass unnoticed.
+- **Threshold picked on test data.** The 0.4 threshold was chosen on the mythology answers;
+  only the finance run tests it on data it was not tuned on.
 - **The guardrail only checks grounding.** An answer faithfully built on the wrong passage or
   the wrong SQL query passes.
 - **Cost.** The guardrail adds judge calls and latency. Groq's free tier has daily token
