@@ -258,6 +258,14 @@ misses were grounded in the *wrong* result, which the guardrail cannot see (see 
 
 Both are bugs in the app's SQL generation, found only by checking answers against known values.
 
+**After fixing them** (app commit `2afd724`: dates stored as `YYYY-MM-DD`, and the schema
+prompt tells the model to filter NULLs when ordering), a fresh run (`reports/finance_fixed`)
+stated the expected value on **13 of 13** numeric questions, up from 10, with faithfulness
+100% (14) and hallucination 0/6. Numeric-claim consistency fell to 94.1% (16/17) because of
+one truncated answer: on an unanswerable question it declined correctly but was cut off at
+"…on 202", and the stray "202" counts as an unsupported number. This is a fresh run, not a
+replay, so other small differences are run-to-run variation.
+
 ### Reproducing the calibration
 
 To measure agreement, label the claims yourself, then run the calibration:
