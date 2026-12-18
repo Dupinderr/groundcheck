@@ -236,8 +236,27 @@ generalises. It is fixed in advance and applied unchanged to the finance app bel
 
 ### Finance app (`openai/gpt-oss-120b`)
 
-**Pending.** App answers are collected in `reports/finance_answers`; judging them waits for
-Groq's daily request limit to reset.
+| Metric | Baseline | Guarded (0.4) | n |
+|---|---|---|---|
+| Retrieval hit@5 | 100.0% | 100.0% | 14 |
+| Faithfulness (mean) | 100.0% | 100.0% | 11 |
+| Hallucination rate (unanswerable) | 0.0% | 0.0% | 6 |
+| Numeric-claim consistency | 100.0% | 100.0% | 13 |
+| Ground-truth numbers stated | 76.9% | 76.9% | 13 |
+| Answers blocked / false blocks | 0 / 0 | 0 / 0 | |
+
+Reports: `reports/finance_baseline`, `reports/finance_guarded_t04`.
+
+The guardrail at 0.4, fixed before this run, blocked nothing and so blocked no correct answer.
+It also had nothing to catch: every answer was grounded in its SQL result. The app's three
+misses were grounded in the *wrong* result, which the guardrail cannot see (see Limitations):
+
+- **Date lookups return no rows** (fin-001, fin-002). Dates are stored as
+  `2025-03-28 00:00:00.000000`, and the generated SQL compares with `Date = '2025-03-28'`.
+- **NULLs sort first** (fin-012). The first row has no daily return, and SQLite puts NULL
+  first in `ORDER BY daily_return ASC`, so "worst return" came back as `None`.
+
+Both are bugs in the app's SQL generation, found only by checking answers against known values.
 
 ### Reproducing the calibration
 
@@ -266,7 +285,8 @@ groundcheck calibrate datasets/judge_labels.jsonl
 - **Empty answers** count as declining on unanswerable questions; reports list how many there
   were, so a silent app does not pass unnoticed.
 - **Threshold picked on test data.** The 0.4 threshold was chosen on the mythology answers;
-  only the finance run tests it on data it was not tuned on.
+  the finance run was not tuned on, but it held no ungrounded answers, so it shows only that
+  0.4 did not block correct answers there, not that it catches errors in general.
 - **The guardrail only checks grounding.** An answer faithfully built on the wrong passage or
   the wrong SQL query passes.
 - **Cost.** The guardrail adds judge calls and latency. Groq's free tier has daily token
